@@ -168,8 +168,8 @@ type SecretScanningCustomPatternListOptions struct {
 	// are: "asc" or "desc". Default: "desc".
 	Direction string `url:"direction,omitempty"`
 
-	// ListOptions controls pagination via Page and PerPage.
-	ListOptions
+	// ListCursorOptions controls pagination via the After and Before cursors.
+	ListCursorOptions
 }
 
 // ListCustomPatternsForRepo lists the secret scanning custom patterns

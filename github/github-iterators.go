@@ -7594,10 +7594,11 @@ func (s *SecretScanningService) ListCustomPatternsForEnterpriseIter(ctx context.
 				}
 			}
 
-			if resp.NextPage == 0 {
+			if resp.After == "" && resp.NextPageToken == "" {
 				break
 			}
-			opts.ListOptions.Page = resp.NextPage
+			opts.ListCursorOptions.After = resp.After
+			opts.ListCursorOptions.Page = resp.NextPageToken
 		}
 	}
 }
@@ -7625,10 +7626,11 @@ func (s *SecretScanningService) ListCustomPatternsForOrgIter(ctx context.Context
 				}
 			}
 
-			if resp.NextPage == 0 {
+			if resp.After == "" && resp.NextPageToken == "" {
 				break
 			}
-			opts.ListOptions.Page = resp.NextPage
+			opts.ListCursorOptions.After = resp.After
+			opts.ListCursorOptions.Page = resp.NextPageToken
 		}
 	}
 }
@@ -7656,10 +7658,11 @@ func (s *SecretScanningService) ListCustomPatternsForRepoIter(ctx context.Contex
 				}
 			}
 
-			if resp.NextPage == 0 {
+			if resp.After == "" && resp.NextPageToken == "" {
 				break
 			}
-			opts.ListOptions.Page = resp.NextPage
+			opts.ListCursorOptions.After = resp.After
+			opts.ListCursorOptions.Page = resp.NextPageToken
 		}
 	}
 }

@@ -16727,7 +16727,7 @@ func TestSecretScanningService_ListCustomPatternsForEnterpriseIter(t *testing.T)
 		callNum++
 		switch callNum {
 		case 1:
-			w.Header().Set("Link", `<https://api.github.com/?page=1>; rel="next"`)
+			w.Header().Set("Link", `<https://api.github.com/?after=yo>; rel="next"`)
 			fmt.Fprint(w, `[{},{},{}]`)
 		case 2:
 			fmt.Fprint(w, `[{},{},{},{}]`)
@@ -16799,7 +16799,7 @@ func TestSecretScanningService_ListCustomPatternsForOrgIter(t *testing.T) {
 		callNum++
 		switch callNum {
 		case 1:
-			w.Header().Set("Link", `<https://api.github.com/?page=1>; rel="next"`)
+			w.Header().Set("Link", `<https://api.github.com/?after=yo>; rel="next"`)
 			fmt.Fprint(w, `[{},{},{}]`)
 		case 2:
 			fmt.Fprint(w, `[{},{},{},{}]`)
@@ -16871,7 +16871,7 @@ func TestSecretScanningService_ListCustomPatternsForRepoIter(t *testing.T) {
 		callNum++
 		switch callNum {
 		case 1:
-			w.Header().Set("Link", `<https://api.github.com/?page=1>; rel="next"`)
+			w.Header().Set("Link", `<https://api.github.com/?after=yo>; rel="next"`)
 			fmt.Fprint(w, `[{},{},{}]`)
 		case 2:
 			fmt.Fprint(w, `[{},{},{},{}]`)

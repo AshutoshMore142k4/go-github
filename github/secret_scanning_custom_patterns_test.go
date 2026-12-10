@@ -24,7 +24,8 @@ func TestSecretScanningService_ListCustomPatternsForRepo(t *testing.T) {
 			"push_protection": "enabled",
 			"sort":            "created",
 			"direction":       "desc",
-			"page":            "2",
+			"after":           "c",
+			"per_page":        "2",
 		})
 		fmt.Fprint(w, `[
 			{
@@ -47,11 +48,11 @@ func TestSecretScanningService_ListCustomPatternsForRepo(t *testing.T) {
 
 	ctx := t.Context()
 	opts := &SecretScanningCustomPatternListOptions{
-		State:          "published",
-		PushProtection: "enabled",
-		Sort:           "created",
-		Direction:      "desc",
-		ListOptions:    ListOptions{Page: 2},
+		State:             "published",
+		PushProtection:    "enabled",
+		Sort:              "created",
+		Direction:         "desc",
+		ListCursorOptions: ListCursorOptions{After: "c", PerPage: 2},
 	}
 	patterns, _, err := client.SecretScanning.ListCustomPatternsForRepo(ctx, "o", "r", opts)
 	if err != nil {
@@ -256,7 +257,8 @@ func TestSecretScanningService_ListCustomPatternsForOrg(t *testing.T) {
 			"push_protection": "enabled",
 			"sort":            "created",
 			"direction":       "desc",
-			"page":            "2",
+			"after":           "c",
+			"per_page":        "2",
 		})
 		fmt.Fprint(w, `[
 			{
@@ -279,11 +281,11 @@ func TestSecretScanningService_ListCustomPatternsForOrg(t *testing.T) {
 
 	ctx := t.Context()
 	opts := &SecretScanningCustomPatternListOptions{
-		State:          "published",
-		PushProtection: "enabled",
-		Sort:           "created",
-		Direction:      "desc",
-		ListOptions:    ListOptions{Page: 2},
+		State:             "published",
+		PushProtection:    "enabled",
+		Sort:              "created",
+		Direction:         "desc",
+		ListCursorOptions: ListCursorOptions{After: "c", PerPage: 2},
 	}
 	patterns, _, err := client.SecretScanning.ListCustomPatternsForOrg(ctx, "o", opts)
 	if err != nil {
@@ -488,7 +490,8 @@ func TestSecretScanningService_ListCustomPatternsForEnterprise(t *testing.T) {
 			"push_protection": "enabled",
 			"sort":            "created",
 			"direction":       "desc",
-			"page":            "2",
+			"after":           "c",
+			"per_page":        "2",
 		})
 		fmt.Fprint(w, `[
 			{
@@ -511,11 +514,11 @@ func TestSecretScanningService_ListCustomPatternsForEnterprise(t *testing.T) {
 
 	ctx := t.Context()
 	opts := &SecretScanningCustomPatternListOptions{
-		State:          "published",
-		PushProtection: "enabled",
-		Sort:           "created",
-		Direction:      "desc",
-		ListOptions:    ListOptions{Page: 2},
+		State:             "published",
+		PushProtection:    "enabled",
+		Sort:              "created",
+		Direction:         "desc",
+		ListCursorOptions: ListCursorOptions{After: "c", PerPage: 2},
 	}
 	patterns, _, err := client.SecretScanning.ListCustomPatternsForEnterprise(ctx, "e", opts)
 	if err != nil {
